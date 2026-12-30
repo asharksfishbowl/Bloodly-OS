@@ -1,0 +1,7 @@
+~ Bloody OS ignition
+drip "BLOODY OS"
+drip "marrow online"
+drip "veins filling"
+drip "PinHead listening"
+drip "cortex open for agents"
+rite("boot.complete", { os: "Bloody", language: "Blood" })

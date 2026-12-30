@@ -1,0 +1,11 @@
+~ A first pulse through Bloody OS.
+drip "Welcome to Bloody."
+pulse 3 {
+  drip "pulse"
+}
+clot life = 4
+when life > 2 {
+  drip "the vein is open"
+} otherwise {
+  drip "the vein is quiet"
+}

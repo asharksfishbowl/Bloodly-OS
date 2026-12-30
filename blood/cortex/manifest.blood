@@ -1,0 +1,10 @@
+~ Machine-facing description of Bloody OS.
+clot manifest = {
+  protocol: "bloody.cortex.v1",
+  os: "Bloody",
+  language: "Blood",
+  helper: "PinHead",
+  intents: ["speak", "run", "list", "read"]
+}
+drip manifest.protocol
+drip manifest.os

@@ -1,0 +1,7 @@
+~ Vein shell greeting. The terminal itself is a Blood reader.
+bleed greet(name) {
+  drip "Vein shell ready for " + name
+  drip "Type Blood, or ask PinHead."
+}
+
+greet("operator")

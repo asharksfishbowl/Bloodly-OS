@@ -1,0 +1,15 @@
+~ Kernel notes written in Blood.
+clot os = {
+  name: "Bloody",
+  language: "Blood",
+  helper: "PinHead",
+  audience: "humans and agents"
+}
+
+bleed describe() {
+  drip os.name + " runs on " + os.language
+  drip "Helper: " + os.helper
+  drip "Built for " + os.audience
+}
+
+describe()

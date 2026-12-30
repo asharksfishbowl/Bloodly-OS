@@ -1,0 +1,6 @@
+clot beats = 0
+pulse 5 {
+  beats = beats + 1
+  drip "beat " + text(beats)
+}
+drip "heart stable"
