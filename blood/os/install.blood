@@ -1,0 +1,12 @@
+~ Installer dialogue. The disk write happens only after INSTALL.
+drip "Bloody installer"
+drip "This writes Bloody OS onto a disk and replaces what is there."
+clot found = disks()
+drip found
+clot target = ask("disk to install, for example /dev/sda: ")
+clot confirm = ask("type INSTALL to write Bloody onto " + target + ": ")
+when confirm == "INSTALL" {
+  install(target)
+} otherwise {
+  drip "install cancelled"
+}

@@ -1,0 +1,10 @@
+~ Graphical session and the Blood console.
+drip "opening the liquid desktop"
+clot started = desktop()
+when started {
+  drip "desktop is alive"
+} otherwise {
+  drip "desktop stayed dark, console remains"
+}
+
+shell()

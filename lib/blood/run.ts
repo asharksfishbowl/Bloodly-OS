@@ -9,9 +9,37 @@ export { BloodError } from "./errors";
 
 const MAX_SOURCE = 24_000;
 
+export function createBloodSession(
+  options: {
+    host?: Host;
+    maxSteps?: number;
+    maxOutput?: number;
+    maxOutputChars?: number;
+    onDrip?: (line: string) => void;
+  } = {},
+) {
+  const interpreter = new Interpreter(
+    options.host ?? {},
+    {
+      maxSteps: options.maxSteps ?? 40_000,
+      maxOutput: options.maxOutput ?? 400,
+      maxOutputChars: options.maxOutputChars ?? 12_000,
+    },
+    options.onDrip,
+  );
+  return {
+    async run(source: string): Promise<RunResult> {
+      if (source.length > MAX_SOURCE) throw new BloodError("Blood source is too long");
+      const tokens = lex(source);
+      const program = parse(tokens);
+      return interpreter.run(program);
+    },
+  };
+}
+
 export async function runBlood(
   source: string,
-  options: { host?: Host; maxSteps?: number } = {},
+  options: { host?: Host; maxSteps?: number; onDrip?: (line: string) => void } = {},
 ): Promise<RunResult> {
   if (source.length > MAX_SOURCE) {
     throw new BloodError("Blood source is too long");
@@ -19,11 +47,15 @@ export async function runBlood(
   try {
     const tokens = lex(source);
     const program = parse(tokens);
-    const interpreter = new Interpreter(options.host ?? {}, {
-      maxSteps: options.maxSteps ?? 40_000,
-      maxOutput: 400,
-      maxOutputChars: 12_000,
-    });
+    const interpreter = new Interpreter(
+      options.host ?? {},
+      {
+        maxSteps: options.maxSteps ?? 40_000,
+        maxOutput: 400,
+        maxOutputChars: 12_000,
+      },
+      options.onDrip,
+    );
     return await interpreter.run(program);
   } catch (error) {
     if (error instanceof BloodError) throw error;

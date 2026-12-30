@@ -68,19 +68,24 @@ class ReturnSignal {
 export class Interpreter {
   private steps = 0;
   private readonly output: string[] = [];
+  private env: Env | null = null;
 
   constructor(
     private readonly host: Host = {},
     private readonly limits = { maxSteps: 40_000, maxOutput: 400, maxOutputChars: 12_000 },
+    private readonly onDrip?: (line: string) => void,
   ) {}
 
   async run(program: Program): Promise<RunResult> {
-    const env = new Env();
-    this.installBuiltins(env);
+    if (!this.env) {
+      this.env = new Env();
+      this.installBuiltins(this.env);
+    }
+    this.output.length = 0;
     let last: BloodValue = null;
     try {
       for (const stmt of program.body) {
-        last = await this.exec(stmt, env);
+        last = await this.exec(stmt, this.env);
       }
     } catch (error) {
       if (error instanceof ReturnSignal) {
@@ -89,7 +94,7 @@ export class Interpreter {
         throw error;
       }
     }
-    return { output: this.output, value: last, steps: this.steps };
+    return { output: [...this.output], value: last, steps: this.steps };
   }
 
   private tick(line: number, column: number) {
@@ -386,6 +391,7 @@ export class Interpreter {
       throw new BloodError("Drip output grew too large", line, column);
     }
     this.output.push(lineText);
+    this.onDrip?.(lineText);
   }
 }
 

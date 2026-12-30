@@ -1,0 +1,18 @@
+~ PinHead, the resident helper of Bloody OS.
+drip "PinHead"
+drip "Ask me to explain Blood, list veins, or help with this machine."
+drip "Say done to return to the shell."
+
+clot talking = true
+while talking {
+  clot line = ask("pinhead> ")
+  when line == "done" {
+    drip "PinHead is still here."
+    talking = false
+  } otherwise when line == "" {
+    drip ""
+  } otherwise {
+    clot answer = consult(line)
+    drip answer
+  }
+}

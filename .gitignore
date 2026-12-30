@@ -20,6 +20,12 @@
 # production
 /build
 
+# bootable OS build products
+/os/work/
+/os/out/
+*.iso
+*.squashfs
+
 # misc
 .DS_Store
 *.pem

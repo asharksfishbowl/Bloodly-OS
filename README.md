@@ -1,64 +1,54 @@
 # Bloody OS
 
-Bloody is a browser operating system for people and for visiting agents. The shell, boot, helper, and sample programs are written in **Blood**, a small language with its own rites. The desktop is wet: drips fall, pools gather, and the pointer leaves a trail. **PinHead** lives inside the OS and can open windows, read the marrow, write Blood, and answer both humans and agents.
+Bloody is an installable operating system. The machine boots a Linux kernel, then hands the system to **Blood**. Boot, the console, the graphical session, and the installer are Blood programs. **PinHead** is the helper on the liquid desktop.
 
-## Use it
+The TypeScript in this repository is the Blood runtime and the desktop surface. The operating system the machine runs is the Blood in `blood/os/`.
 
-1. Let the ignition finish, or choose **Enter now**.
-2. Open a window from the desktop, or ask PinHead.
-3. In the Vein Terminal, type Blood such as `drip "hello"` or `run /veins/welcome.blood`.
-4. In Scribe, edit a vein, save it, and run it.
-5. In Cortex, send a `bloody.cortex.v1` packet. The same door is available at `/api/cortex`.
+## Install
 
-Session veins you save stay in this browser. Sealed system veins stay as shipped.
+1. Build or obtain `bloody-os.iso`.
+2. Write it to a USB stick, or attach it as the CD/DVD of a virtual machine.
+3. Boot from that media.
+4. Bloody starts the liquid desktop and a Blood console.
+5. At the `blood>` prompt, type `install`.
+6. Choose a disk such as `/dev/sda`, then type `INSTALL`.
 
-## Blood
+The live user is `blood` with password `bloody`. That account can use sudo.
+
+The installer erases the chosen disk.
+
+## Blood on the machine
 
 ```blood
-clot name = "Bloody"
-drip name
-
-bleed greet(who) {
-  pour "hello, " + who
-}
-
-when true {
-  drip greet("PinHead")
-}
-
-pulse 3 {
-  drip "beat"
+drip "BLOODY OS"
+when live() {
+  session()
 }
 ```
 
-| Word | Meaning |
+| Program | Role |
 | --- | --- |
-| `clot` | Bind a name |
-| `drip` | Speak a value |
-| `bleed` | Define a rite |
-| `pour` | Return from a rite |
-| `when` / `otherwise` | Choose |
-| `pulse` / `while` | Repeat |
+| `blood/os/ignite.blood` | First rite after the kernel |
+| `blood/os/session.blood` | Starts the desktop, then the shell |
+| `blood/os/shell.blood` | Interactive Blood console |
+| `blood/os/install.blood` | Install dialogue |
 
-Comments start with `~`. Host rites available inside the desktop include `open`, `rite`, `hear`, `consult`, and `splatter`.
+Console commands: `help`, `pinhead`, `install`, `desktop`, `halt`. Anything else is run as Blood. PinHead is the helper for this machine and for the AI conversation on it.
 
-The Blood sources for the OS live in `blood/` and are loaded into the marrow at boot.
+## Build the ISO
 
-## Cortex
-
-Visiting agents can read the door and post a packet:
+On a Debian or Ubuntu machine with sudo:
 
 ```bash
-curl -s http://127.0.0.1:4317/api/cortex
-
-curl -s http://127.0.0.1:4317/api/cortex \
-  -H 'content-type: application/json' \
-  -d '{"protocol":"bloody.cortex.v1","speaker":"visiting-agent","intent":"run","payload":{"source":"drip \\"agent online\\""}}'
+sudo apt-get install -y debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools
+./os/build-iso.sh
 ```
 
-Intents: `speak`, `run`, `list`, `read`. The public door serves the shipped veins and can run Blood. The desktop Cortex window also sees veins saved in the current session.
+The image is written to `os/out/bloody-os.iso`.
 
-## Run locally
+## Desktop preview
+
+The same desktop can be previewed in a browser while working on the Blood programs:
 
 ```bash
 npm install
@@ -67,8 +57,5 @@ npm run dev
 
 ```bash
 npm test
-npm run lint
 npm run build
 ```
-
-PinHead runs locally inside the OS. No model key is required.

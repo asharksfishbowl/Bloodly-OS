@@ -1,0 +1,29 @@
+~ Interactive Blood shell for the installed system.
+drip "Bloody shell"
+drip "Type Blood, or help, pinhead, install, desktop, halt"
+
+clot alive = true
+while alive {
+  clot line = ask("blood> ")
+  when line == "halt" {
+    drip "clotting the machine"
+    halt()
+    alive = false
+  } otherwise when line == "help" {
+    drip "Blood is the shell language."
+    drip "pinhead  talk with the resident helper"
+    drip "install  writes Bloody onto a disk"
+    drip "desktop  opens the liquid session"
+    drip "halt     powers off"
+  } otherwise when line == "pinhead" {
+    pinhead_rite()
+  } otherwise when line == "install" {
+    install_rite()
+  } otherwise when line == "desktop" {
+    desktop()
+  } otherwise when line == "" {
+    drip ""
+  } otherwise {
+    eval_blood(line)
+  }
+}

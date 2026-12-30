@@ -1,0 +1,11 @@
+~ Bloody OS ignition. This is the first userspace rite after the kernel.
+drip "BLOODY OS"
+drip "blood runtime online"
+drip "kernel handed the machine to Blood"
+
+when live() {
+  drip "starting the living session"
+  session()
+} otherwise {
+  drip "preview marrow only"
+}
